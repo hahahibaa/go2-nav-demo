@@ -1,0 +1,13 @@
+numpy
+scipy
+numba
+matplotlib
+open3d
+opencv-python-headless
+imageio
+imageio-ffmpeg
+pyyaml
+pillow
+rosbags
+kiss-icp
+gdown

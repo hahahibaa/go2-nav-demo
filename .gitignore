@@ -1,0 +1,11 @@
+venv/
+out/
+__pycache__/
+*.pyc
+data/
+*.bag
+*.mcap
+*.ply
+*.pcd
+*.npz
+*.pgm
