@@ -1,10 +1,12 @@
 """Copy the numbered deliverables to the Windows Desktop folder (local only - the data is IIT Bombay's)."""
+import os
 import shutil
 from pathlib import Path
 
 from common import OUT, FIG
 
-DEST = Path("/mnt/c/Users/HIBA KHAN/Desktop/go2_demo_results")
+# local only: contains data-derived files (point cloud, real-floor maps). Never commit this folder.
+DEST = Path(os.environ.get("RESULTS_DIR", Path(__file__).parent / "results"))
 DEST.mkdir(parents=True, exist_ok=True)
 V = OUT / "videos"
 ITEMS = [

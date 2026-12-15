@@ -57,8 +57,8 @@ Gl, Gu = fm["G_lower"], fm["G_upper"]
 rng = np.random.default_rng(0)
 
 # ---- 1. top views, coloured by height above the floor ----------------------------------------------------
-fig, axs = viz.new_fig("LiDAR-only SLAM map (KISS-ICP): top view coloured by height above floor", nax=2, vertical=True)
-fig.subplots_adjust(left=0.05, right=0.90, top=0.88, bottom=0.06, hspace=0.32)
+fig, axs = viz.new_fig("LiDAR-only SLAM map (KISS-ICP): top view coloured by height above floor", nax=2)
+fig.subplots_adjust(left=0.05, right=0.93, top=0.86, bottom=0.12, wspace=0.14)
 for ax, (name, G, sel) in zip(axs, [("lower floor", Gl, floor_h < 1.3), ("upper floor", Gu, floor_h > 3.4)]):
     z = pts[:, 2] - G
     q = pts[(z > 0.05) & (z < 2.5)]
@@ -70,14 +70,14 @@ for ax, (name, G, sel) in zip(axs, [("lower floor", Gl, floor_h < 1.3), ("upper 
     tx, ty = kiss_xyz[:, 0], kiss_xyz[:, 1]
     ax.set_xlim(tx.min() - 9, tx.max() + 9); ax.set_ylim(ty.min() - 9, ty.max() + 9)
     ax.set_aspect("equal"); ax.set_title(name, fontsize=18); ax.set_xlabel("x [m]"); ax.set_ylabel("y [m]")
-    ax.legend(loc="upper right", fontsize=12)
-cax = fig.add_axes([0.92, 0.12, 0.015, 0.76])
+    ax.legend(loc="lower left", fontsize=11)
+cax = fig.add_axes([0.95, 0.22, 0.012, 0.55])
 fig.colorbar(sc, cax=cax).set_label("height above floor [m]", fontsize=15)
 viz.save(fig, FIG / "map_topview.png")
 
 # ---- 2. side view -----------------------------------------------------------------------------------------
-fig, ax = viz.new_fig(f"Side view: two floors linked by stairs (measured spacing {Gu - Gl:.1f} m; README: 3.6 m)", h=8)
-fig.subplots_adjust(left=0.06, right=0.97, top=0.90, bottom=0.10)
+fig, ax = viz.new_fig("Side view: two floors linked by stairs", h=8)
+fig.subplots_adjust(left=0.06, right=0.97, top=0.92, bottom=0.20)
 s = pts[rng.permutation(len(pts))[:1500000]]
 s = s[(s[:, 2] > -2) & (s[:, 2] < 9)]
 sc = ax.scatter(s[:, 0], s[:, 2], c=s[:, 2], s=0.4, cmap="turbo", rasterized=True)
@@ -86,14 +86,16 @@ ax.axhline(Gl, color="k", ls="--", lw=1); ax.axhline(Gu, color="k", ls="--", lw=
 xm = s[:, 0].max()
 ax.annotate("", xy=(xm + 1, Gu), xytext=(xm + 1, Gl), arrowprops=dict(arrowstyle="<->", lw=2))
 ax.text(xm + 1.5, (Gl + Gu) / 2, f"{Gu - Gl:.2f} m", fontsize=18, va="center", fontweight="bold")
-ax.text(-24, Gl - 0.5, f"lower floor z = {Gl:.2f} m", fontsize=14)
-ax.text(-24, Gu + 0.15, f"upper floor z = {Gu:.2f} m", fontsize=14)
+ax.text(-24, Gl - 0.9, f"lower floor z = {Gl:.2f} m", fontsize=14)
+ax.text(-24, Gu + 0.3, f"upper floor z = {Gu:.2f} m", fontsize=14)
 ax.set_xlim(-26, xm + 8); ax.set_ylim(-2, 9)
-ax.set_aspect("equal"); ax.set_xlabel("x [m]"); ax.set_ylabel("height above start floor [m]")
-ax.legend(loc="upper left", fontsize=13)
-ax.text(0.99, 0.02, f"stairs A up: +{fm['stairs'][0]['rise']:.2f} m   stairs B down: {fm['stairs'][1]['rise']:.2f} m  "
-        "(plateau-to-plateau, includes vertical drift)", transform=ax.transAxes, ha="right", fontsize=12,
-        bbox=dict(fc="white", ec="gray"))
+ax.set_xlabel("x [m]"); ax.set_ylabel("height above start floor [m]  (vertical scale stretched)")
+ax.legend(loc="upper center", fontsize=13)
+fig.text(0.06, 0.03, f"Floor spacing, two ways: {Gu - Gl:.2f} m = difference of the plateau-average floor heights (arrow);  "
+         f"stairs A up {fm['stairs'][0]['rise']:+.2f} m, stairs B down {fm['stairs'][1]['rise']:+.2f} m = plateau-to-plateau rise of each flight.\n"
+         "README says 3.6 m. The numbers differ because KISS-ICP drifts vertically by about 0.3 m per corridor (no loop closure);\n"
+         "treat the spacing as 3.3 to 4.0 m, not as a survey.", fontsize=13.5, va="bottom",
+         bbox=dict(fc="white", ec="gray"))
 viz.save(fig, FIG / "map_sideview.png")
 
 # ---- 3. trajectory comparison ------------------------------------------------------------------------------

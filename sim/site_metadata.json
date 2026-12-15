@@ -1,0 +1,3587 @@
+{
+ "site": {
+  "name": "go2_construction_sim",
+  "stage": 2,
+  "units": "metres, Z up, yaw in degrees CCW from +x",
+  "extent": {
+   "x": [
+    0,
+    40.0
+   ],
+   "y": [
+    0,
+    30.0
+   ]
+  },
+  "gate": {
+   "x": 0.0,
+   "y": [
+    13.0,
+    17.0
+   ]
+  },
+  "seed": 7
+ },
+ "zones": {
+  "completed": {
+   "bbox_xy": [
+    [
+     2.0,
+     17.0
+    ],
+    [
+     17.6,
+     29.2
+    ]
+   ],
+   "collection": "zone_completed"
+  },
+  "in_progress": {
+   "bbox_xy": [
+    [
+     17.6,
+     2.0
+    ],
+    [
+     40.0,
+     30.0
+    ]
+   ],
+   "collection": "zone_in_progress"
+  },
+  "reference": {
+   "bbox_xy": [
+    [
+     -22.0,
+     6.0
+    ],
+    [
+     -6.0,
+     24.0
+    ]
+   ],
+   "collection": "zone_reference",
+   "outside_fence": true
+  },
+  "yard": {
+   "bbox_xy": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     17.6,
+     17.0
+    ]
+   ],
+   "collection": "site_common"
+  }
+ },
+ "surfaces": {
+  "concrete": {
+   "mu": 0.9,
+   "traversability": "traversable",
+   "note": "starting estimate; tune against real Go2 foot slip"
+  },
+  "grass": {
+   "mu": 0.7,
+   "traversability": "traversable",
+   "note": "starting estimate; tune against real Go2 foot slip"
+  },
+  "gravel": {
+   "mu": 0.6,
+   "traversability": "traversable_caution",
+   "note": "starting estimate; tune against real Go2 foot slip"
+  },
+  "steel_plate": {
+   "mu": 0.5,
+   "traversability": "traversable_caution",
+   "note": "starting estimate; tune against real Go2 foot slip"
+  },
+  "wood": {
+   "mu": 0.6,
+   "traversability": "traversable_caution",
+   "note": "starting estimate; tune against real Go2 foot slip"
+  },
+  "mud": {
+   "mu": 0.3,
+   "traversability": "difficult",
+   "note": "starting estimate; tune against real Go2 foot slip"
+  },
+  "water": {
+   "mu": 0.35,
+   "traversability": "difficult",
+   "note": "starting estimate; tune against real Go2 foot slip"
+  }
+ },
+ "traversability_labels": [
+  "traversable",
+  "traversable_caution",
+  "difficult",
+  "non_traversable"
+ ],
+ "environment": {
+  "model": "value(p) = background[zone(p)] + sum_i emission_i * exp(-|p - pos_i|^2 / (2 sigma_i^2)); for noise_dB combine as 10*log10(sum 10^(L/10)) instead of adding",
+  "units": {
+   "PM2.5": "ug/m3",
+   "PM10": "ug/m3",
+   "CO2": "ppm",
+   "noise_dB": "dBA",
+   "O2_pct": "% vol"
+  },
+  "background": {
+   "reference": {
+    "PM2.5": 35.0,
+    "PM10": 70.0,
+    "CO2": 420.0,
+    "noise_dB": 48.0,
+    "O2_pct": 20.9
+   },
+   "site": {
+    "PM2.5": 55.0,
+    "PM10": 120.0,
+    "CO2": 450.0,
+    "noise_dB": 62.0,
+    "O2_pct": 20.9
+   }
+  },
+  "emitters": [
+   {
+    "id": "src_pm25_cutting_01",
+    "type": "PM2.5",
+    "position": [
+     30.2,
+     8.0,
+     1.5
+    ],
+    "emission": 400.0,
+    "sigma_m": 4.0,
+    "attached_to": "cutting_station_01"
+   },
+   {
+    "id": "src_pm10_cutting_01",
+    "type": "PM10",
+    "position": [
+     30.2,
+     8.0,
+     1.5
+    ],
+    "emission": 900.0,
+    "sigma_m": 3.5,
+    "attached_to": "cutting_station_01"
+   },
+   {
+    "id": "src_noise_cutting_01",
+    "type": "noise_dB",
+    "position": [
+     30.2,
+     8.0,
+     1.5
+    ],
+    "emission": 100.0,
+    "sigma_m": 6.0,
+    "attached_to": "cutting_station_01"
+   },
+   {
+    "id": "src_pm10_debris_01",
+    "type": "PM10",
+    "position": [
+     29.5,
+     27.2,
+     0.8
+    ],
+    "emission": 500.0,
+    "sigma_m": 5.0,
+    "attached_to": "debris_01"
+   },
+   {
+    "id": "src_pm25_debris_01",
+    "type": "PM2.5",
+    "position": [
+     29.5,
+     27.2,
+     0.8
+    ],
+    "emission": 120.0,
+    "sigma_m": 5.0,
+    "attached_to": "debris_01"
+   },
+   {
+    "id": "src_co2_generator_01",
+    "type": "CO2",
+    "position": [
+     17.6,
+     6.0,
+     2.0
+    ],
+    "emission": 1500.0,
+    "sigma_m": 3.0,
+    "attached_to": "generator_01"
+   },
+   {
+    "id": "src_noise_generator_01",
+    "type": "noise_dB",
+    "position": [
+     17.6,
+     6.0,
+     1.0
+    ],
+    "emission": 95.0,
+    "sigma_m": 8.0,
+    "attached_to": "generator_01"
+   },
+   {
+    "id": "src_co2_excavator_01",
+    "type": "CO2",
+    "position": [
+     37.8,
+     22.5,
+     3.0
+    ],
+    "emission": 900.0,
+    "sigma_m": 4.0,
+    "attached_to": "excavator_01"
+   },
+   {
+    "id": "src_noise_excavator_01",
+    "type": "noise_dB",
+    "position": [
+     37.8,
+     22.5,
+     1.5
+    ],
+    "emission": 90.0,
+    "sigma_m": 7.0,
+    "attached_to": "excavator_01"
+   },
+   {
+    "id": "src_pm10_excavator_01",
+    "type": "PM10",
+    "position": [
+     36.8,
+     18.5,
+     0.5
+    ],
+    "emission": 250.0,
+    "sigma_m": 4.0,
+    "attached_to": "excavator_01"
+   },
+   {
+    "id": "src_o2_trench_01",
+    "type": "O2_pct",
+    "position": [
+     37.0,
+     11.0,
+     -0.3
+    ],
+    "emission": -0.6,
+    "sigma_m": 1.5,
+    "attached_to": "trench_01"
+   }
+  ],
+  "note": "Not physically simulated; for a fake-sensor ROS 2 node. Emission values are illustrative."
+ },
+ "waypoints": [
+  {
+   "id": "wp_01",
+   "position": [
+    1.6,
+    15.0,
+    0.014
+   ],
+   "yaw_deg": 0,
+   "description": "site entrance / gate (start, facing into site)"
+  },
+  {
+   "id": "wp_02",
+   "position": [
+    9.0,
+    17.8,
+    0.02
+   ],
+   "yaw_deg": 90,
+   "description": "completed zone apron, front door"
+  },
+  {
+   "id": "wp_03",
+   "position": [
+    16.0,
+    18.6,
+    0.02
+   ],
+   "yaw_deg": 90,
+   "description": "completed zone, foot of finished staircase"
+  },
+  {
+   "id": "wp_04",
+   "position": [
+    16.4,
+    14.2,
+    0.0
+   ],
+   "yaw_deg": 0,
+   "description": "ramp approach (in-progress zone)"
+  },
+  {
+   "id": "wp_05",
+   "position": [
+    23.5,
+    13.5,
+    0.5
+   ],
+   "yaw_deg": 0,
+   "description": "on slab inside column grid"
+  },
+  {
+   "id": "wp_06",
+   "position": [
+    27.0,
+    7.5,
+    0.5
+   ],
+   "yaw_deg": -90,
+   "description": "near cutting / drilling area"
+  },
+  {
+   "id": "wp_07",
+   "position": [
+    29.5,
+    1.8,
+    0.0
+   ],
+   "yaw_deg": 0,
+   "description": "below the south steps"
+  },
+  {
+   "id": "wp_08",
+   "position": [
+    35.1,
+    3.0,
+    0.0
+   ],
+   "yaw_deg": 90,
+   "description": "trench south end"
+  },
+  {
+   "id": "wp_09",
+   "position": [
+    35.1,
+    10.95,
+    0.014
+   ],
+   "yaw_deg": 90,
+   "description": "trench edge by steel road plate (mud)"
+  },
+  {
+   "id": "wp_10",
+   "position": [
+    35.2,
+    19.5,
+    0.0
+   ],
+   "yaw_deg": 90,
+   "description": "corridor beside parked excavator"
+  },
+  {
+   "id": "wp_11",
+   "position": [
+    33.0,
+    25.4,
+    0.0
+   ],
+   "yaw_deg": 180,
+   "description": "debris pile / material store"
+  },
+  {
+   "id": "wp_12",
+   "position": [
+    -12.0,
+    15.0,
+    0.0
+   ],
+   "yaw_deg": 180,
+   "description": "outside reference zone (baseline air quality)"
+  }
+ ],
+ "robot": {
+  "root": "go2_root",
+  "position": [
+   1.6,
+   15.0,
+   0.014
+  ],
+  "yaw_deg": 0,
+  "base_height_m": 0.2994,
+  "source": "google-deepmind/mujoco_menagerie unitree_go2 (BSD-3), keyframe 'home'"
+ },
+ "objects": [
+  {
+   "name": "ground_gravel_01",
+   "class": "ground_gravel",
+   "zone": "site",
+   "collection": "site_common",
+   "static": true,
+   "bbox": [
+    [
+     0.0,
+     0.0,
+     -0.8
+    ],
+    [
+     40.0,
+     30.0,
+     0.0
+    ]
+   ],
+   "collision": "ground_gravel_01_col",
+   "surface": "gravel",
+   "mu": 0.6,
+   "traversability": "traversable_caution"
+  },
+  {
+   "name": "fence_01",
+   "class": "fence",
+   "zone": "site",
+   "collection": "site_common",
+   "static": true,
+   "bbox": [
+    [
+     -0.25,
+     -0.175,
+     0.0
+    ],
+    [
+     40.04,
+     0.175,
+     2.5
+    ]
+   ],
+   "collision": "fence_01_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "fence_02",
+   "class": "fence",
+   "zone": "site",
+   "collection": "site_common",
+   "static": true,
+   "bbox": [
+    [
+     39.75,
+     -0.175,
+     0.0
+    ],
+    [
+     40.25,
+     30.04,
+     2.5
+    ]
+   ],
+   "collision": "fence_02_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "fence_03",
+   "class": "fence",
+   "zone": "site",
+   "collection": "site_common",
+   "static": true,
+   "bbox": [
+    [
+     -0.04,
+     29.825,
+     0.0
+    ],
+    [
+     40.25,
+     30.175,
+     2.5
+    ]
+   ],
+   "collision": "fence_03_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "fence_04",
+   "class": "fence",
+   "zone": "site",
+   "collection": "site_common",
+   "static": true,
+   "bbox": [
+    [
+     -0.25,
+     -0.175,
+     0.0
+    ],
+    [
+     0.25,
+     13.04,
+     2.5
+    ]
+   ],
+   "collision": "fence_04_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "fence_05",
+   "class": "fence",
+   "zone": "site",
+   "collection": "site_common",
+   "static": true,
+   "bbox": [
+    [
+     -0.25,
+     16.825,
+     0.0
+    ],
+    [
+     0.25,
+     30.04,
+     2.5
+    ]
+   ],
+   "collision": "fence_05_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "gate_01",
+   "class": "gate",
+   "zone": "site",
+   "collection": "site_common",
+   "static": false,
+   "bbox": [
+    [
+     -1.9,
+     12.94,
+     0.0
+    ],
+    [
+     0.06,
+     13.06,
+     2.6
+    ]
+   ],
+   "collision": "gate_01_col",
+   "mass_kg": 80.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "gate_02",
+   "class": "gate",
+   "zone": "site",
+   "collection": "site_common",
+   "static": false,
+   "bbox": [
+    [
+     -1.9,
+     16.94,
+     0.0
+    ],
+    [
+     0.06,
+     17.06,
+     2.6
+    ]
+   ],
+   "collision": "gate_02_col",
+   "mass_kg": 80.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "puddle_03",
+   "class": "puddle",
+   "zone": "site",
+   "collection": "site_common",
+   "static": true,
+   "bbox": [
+    [
+     4.4,
+     14.2,
+     0.0
+    ],
+    [
+     7.6,
+     16.2,
+     0.012
+    ]
+   ],
+   "collision": "puddle_03_col",
+   "surface": "water",
+   "mu": 0.35,
+   "traversability": "difficult"
+  },
+  {
+   "name": "puddle_04",
+   "class": "puddle",
+   "zone": "site",
+   "collection": "site_common",
+   "static": true,
+   "bbox": [
+    [
+     11.7,
+     8.9,
+     0.0
+    ],
+    [
+     13.3,
+     10.1,
+     0.012
+    ]
+   ],
+   "collision": "puddle_04_col",
+   "surface": "water",
+   "mu": 0.35,
+   "traversability": "difficult"
+  },
+  {
+   "name": "mud_03",
+   "class": "mud",
+   "zone": "site",
+   "collection": "site_common",
+   "static": true,
+   "bbox": [
+    [
+     0.443,
+     13.0,
+     -0.006
+    ],
+    [
+     6.56,
+     17.0,
+     0.014
+    ]
+   ],
+   "collision": "mud_03_col",
+   "surface": "mud",
+   "mu": 0.3,
+   "traversability": "difficult"
+  },
+  {
+   "name": "generator_01",
+   "class": "generator",
+   "zone": "site",
+   "collection": "site_common",
+   "static": true,
+   "bbox": [
+    [
+     17.0,
+     3.782,
+     -0.016
+    ],
+    [
+     18.2,
+     7.41,
+     2.0
+    ]
+   ],
+   "collision": "generator_01_col",
+   "mass_kg": 1800.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cabin_01",
+   "class": "cabin",
+   "zone": "site",
+   "collection": "site_common",
+   "static": true,
+   "bbox": [
+    [
+     2.9,
+     2.65,
+     0.0
+    ],
+    [
+     9.1,
+     6.1,
+     2.92
+    ]
+   ],
+   "collision": "cabin_01_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "floodlight_01",
+   "class": "floodlight",
+   "zone": "site",
+   "collection": "site_common",
+   "static": true,
+   "bbox": [
+    [
+     1.7,
+     10.027,
+     0.0
+    ],
+    [
+     3.3,
+     11.973,
+     8.879
+    ]
+   ],
+   "collision": "floodlight_01_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "floodlight_02",
+   "class": "floodlight",
+   "zone": "site",
+   "collection": "site_common",
+   "static": true,
+   "bbox": [
+    [
+     17.11,
+     0.7,
+     0.0
+    ],
+    [
+     18.89,
+     2.3,
+     8.879
+    ]
+   ],
+   "collision": "floodlight_02_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "floodlight_03",
+   "class": "floodlight",
+   "zone": "site",
+   "collection": "site_common",
+   "static": true,
+   "bbox": [
+    [
+     37.625,
+     27.7,
+     0.0
+    ],
+    [
+     39.375,
+     29.3,
+     8.879
+    ]
+   ],
+   "collision": "floodlight_03_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "worker_04",
+   "class": "worker",
+   "zone": "site",
+   "collection": "site_common",
+   "static": true,
+   "bbox": [
+    [
+     8.433,
+     6.475,
+     0.0
+    ],
+    [
+     9.167,
+     7.125,
+     1.781
+    ]
+   ],
+   "collision": "worker_04_col",
+   "traversability": "non_traversable",
+   "height_m": 1.78
+  },
+  {
+   "name": "slab_01",
+   "class": "slab",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     2.0,
+     17.0,
+     -0.1
+    ],
+    [
+     17.6,
+     29.2,
+     0.02
+    ]
+   ],
+   "collision": "slab_01_col",
+   "surface": "concrete",
+   "mu": 0.9,
+   "traversability": "traversable"
+  },
+  {
+   "name": "slab_02",
+   "class": "slab",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     3.0,
+     19.0,
+     0.0
+    ],
+    [
+     15.0,
+     28.0,
+     0.3
+    ]
+   ],
+   "collision": "slab_02_col",
+   "surface": "concrete",
+   "mu": 0.9,
+   "traversability": "traversable"
+  },
+  {
+   "name": "slab_03",
+   "class": "slab",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     2.8,
+     18.8,
+     3.3
+    ],
+    [
+     15.2,
+     28.2,
+     3.55
+    ]
+   ],
+   "collision": "slab_03_col",
+   "surface": "concrete",
+   "mu": 0.9,
+   "traversability": "traversable"
+  },
+  {
+   "name": "slab_04",
+   "class": "slab",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     2.8,
+     18.8,
+     6.6
+    ],
+    [
+     15.2,
+     28.2,
+     6.85
+    ]
+   ],
+   "collision": "slab_04_col",
+   "surface": "concrete",
+   "mu": 0.9,
+   "traversability": "traversable"
+  },
+  {
+   "name": "column_01",
+   "class": "column",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     2.8,
+     18.8,
+     0.3
+    ],
+    [
+     3.2,
+     19.2,
+     6.6
+    ]
+   ],
+   "collision": "column_01_col",
+   "traversability": "non_traversable",
+   "height_m": 6.3
+  },
+  {
+   "name": "column_02",
+   "class": "column",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     2.8,
+     23.3,
+     0.3
+    ],
+    [
+     3.2,
+     23.7,
+     6.6
+    ]
+   ],
+   "collision": "column_02_col",
+   "traversability": "non_traversable",
+   "height_m": 6.3
+  },
+  {
+   "name": "column_03",
+   "class": "column",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     2.8,
+     27.8,
+     0.3
+    ],
+    [
+     3.2,
+     28.2,
+     6.6
+    ]
+   ],
+   "collision": "column_03_col",
+   "traversability": "non_traversable",
+   "height_m": 6.3
+  },
+  {
+   "name": "column_04",
+   "class": "column",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     8.8,
+     18.8,
+     0.3
+    ],
+    [
+     9.2,
+     19.2,
+     6.6
+    ]
+   ],
+   "collision": "column_04_col",
+   "traversability": "non_traversable",
+   "height_m": 6.3
+  },
+  {
+   "name": "column_05",
+   "class": "column",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     8.8,
+     23.3,
+     0.3
+    ],
+    [
+     9.2,
+     23.7,
+     6.6
+    ]
+   ],
+   "collision": "column_05_col",
+   "traversability": "non_traversable",
+   "height_m": 6.3
+  },
+  {
+   "name": "column_06",
+   "class": "column",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     8.8,
+     27.8,
+     0.3
+    ],
+    [
+     9.2,
+     28.2,
+     6.6
+    ]
+   ],
+   "collision": "column_06_col",
+   "traversability": "non_traversable",
+   "height_m": 6.3
+  },
+  {
+   "name": "column_07",
+   "class": "column",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     14.8,
+     18.8,
+     0.3
+    ],
+    [
+     15.2,
+     19.2,
+     6.6
+    ]
+   ],
+   "collision": "column_07_col",
+   "traversability": "non_traversable",
+   "height_m": 6.3
+  },
+  {
+   "name": "column_08",
+   "class": "column",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     14.8,
+     23.3,
+     0.3
+    ],
+    [
+     15.2,
+     23.7,
+     6.6
+    ]
+   ],
+   "collision": "column_08_col",
+   "traversability": "non_traversable",
+   "height_m": 6.3
+  },
+  {
+   "name": "column_09",
+   "class": "column",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     14.8,
+     27.8,
+     0.3
+    ],
+    [
+     15.2,
+     28.2,
+     6.6
+    ]
+   ],
+   "collision": "column_09_col",
+   "traversability": "non_traversable",
+   "height_m": 6.3
+  },
+  {
+   "name": "wall_01",
+   "class": "wall",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     3.0,
+     27.9,
+     0.3
+    ],
+    [
+     15.0,
+     28.1,
+     3.3
+    ]
+   ],
+   "collision": "wall_01_col",
+   "traversability": "non_traversable",
+   "height_m": 3.0
+  },
+  {
+   "name": "wall_02",
+   "class": "wall",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     2.9,
+     19.0,
+     0.3
+    ],
+    [
+     3.1,
+     28.0,
+     3.3
+    ]
+   ],
+   "collision": "wall_02_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "wall_03",
+   "class": "wall",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     14.9,
+     19.0,
+     0.3
+    ],
+    [
+     15.1,
+     28.0,
+     3.3
+    ]
+   ],
+   "collision": "wall_03_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "wall_04",
+   "class": "wall",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     3.0,
+     27.9,
+     3.55
+    ],
+    [
+     15.0,
+     28.1,
+     6.6
+    ]
+   ],
+   "collision": "wall_04_col",
+   "traversability": "non_traversable",
+   "height_m": 3.05
+  },
+  {
+   "name": "wall_05",
+   "class": "wall",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     2.9,
+     19.0,
+     3.55
+    ],
+    [
+     3.1,
+     28.0,
+     6.6
+    ]
+   ],
+   "collision": "wall_05_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "wall_06",
+   "class": "wall",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     14.9,
+     19.0,
+     3.55
+    ],
+    [
+     15.1,
+     28.0,
+     6.6
+    ]
+   ],
+   "collision": "wall_06_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "wall_07",
+   "class": "wall",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     3.0,
+     18.9,
+     0.3
+    ],
+    [
+     15.0,
+     19.1,
+     3.3
+    ]
+   ],
+   "collision": "wall_07_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "wall_08",
+   "class": "wall",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     3.0,
+     18.9,
+     3.55
+    ],
+    [
+     15.0,
+     19.1,
+     6.6
+    ]
+   ],
+   "collision": "wall_08_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "window_01",
+   "class": "window",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     4.5,
+     18.97,
+     1.2
+    ],
+    [
+     7.0,
+     19.03,
+     2.5
+    ]
+   ],
+   "collision": "window_01_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "window_02",
+   "class": "window",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     4.5,
+     18.97,
+     4.45
+    ],
+    [
+     7.0,
+     19.03,
+     5.75
+    ]
+   ],
+   "collision": "window_02_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "window_03",
+   "class": "window",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     11.0,
+     18.97,
+     1.2
+    ],
+    [
+     13.5,
+     19.03,
+     2.5
+    ]
+   ],
+   "collision": "window_03_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "window_04",
+   "class": "window",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     11.0,
+     18.97,
+     4.45
+    ],
+    [
+     13.5,
+     19.03,
+     5.75
+    ]
+   ],
+   "collision": "window_04_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "window_05",
+   "class": "window",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     2.97,
+     21.0,
+     1.2
+    ],
+    [
+     3.03,
+     23.0,
+     2.5
+    ]
+   ],
+   "collision": "window_05_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "window_06",
+   "class": "window",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     2.97,
+     21.0,
+     4.45
+    ],
+    [
+     3.03,
+     23.0,
+     5.75
+    ]
+   ],
+   "collision": "window_06_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "window_07",
+   "class": "window",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     14.97,
+     21.0,
+     1.2
+    ],
+    [
+     15.03,
+     23.0,
+     2.5
+    ]
+   ],
+   "collision": "window_07_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "window_08",
+   "class": "window",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     14.97,
+     21.0,
+     4.45
+    ],
+    [
+     15.03,
+     23.0,
+     5.75
+    ]
+   ],
+   "collision": "window_08_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "stairs_01",
+   "class": "stairs",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": true,
+   "bbox": [
+    [
+     15.25,
+     20.4,
+     0.0
+    ],
+    [
+     16.45,
+     26.84,
+     4.575
+    ]
+   ],
+   "collision": "stairs_01_col",
+   "surface": "concrete",
+   "mu": 0.9,
+   "traversability": "traversable"
+  },
+  {
+   "name": "barrier_05",
+   "class": "barrier",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": false,
+   "bbox": [
+    [
+     17.7,
+     17.0,
+     0.0
+    ],
+    [
+     18.1,
+     19.0,
+     0.94
+    ]
+   ],
+   "collision": "barrier_05_col",
+   "mass_kg": 45.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "barrier_06",
+   "class": "barrier",
+   "zone": "completed",
+   "collection": "zone_completed",
+   "static": false,
+   "bbox": [
+    [
+     17.7,
+     25.0,
+     0.0
+    ],
+    [
+     18.1,
+     27.0,
+     0.94
+    ]
+   ],
+   "collision": "barrier_06_col",
+   "mass_kg": 45.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "trench_01",
+   "class": "trench",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     36.5,
+     6.0,
+     -0.8
+    ],
+    [
+     37.5,
+     16.0,
+     -0.5
+    ]
+   ],
+   "collision": "trench_01_col",
+   "surface": "mud",
+   "mu": 0.3,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "steel_plate_01",
+   "class": "steel_plate",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     35.9,
+     10.2,
+     0.0
+    ],
+    [
+     38.1,
+     11.7,
+     0.03
+    ]
+   ],
+   "collision": "steel_plate_01_col",
+   "mass_kg": 900.0,
+   "surface": "steel_plate",
+   "mu": 0.5,
+   "traversability": "traversable_caution"
+  },
+  {
+   "name": "spoil_01",
+   "class": "spoil",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     38.2,
+     6.5,
+     0.0
+    ],
+    [
+     39.4,
+     9.8,
+     0.6
+    ]
+   ],
+   "collision": "spoil_01_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "slab_05",
+   "class": "slab",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     19.5,
+     3.5,
+     -0.2
+    ],
+    [
+     34.2,
+     24.5,
+     0.5
+    ]
+   ],
+   "collision": "slab_05_col",
+   "surface": "concrete",
+   "mu": 0.9,
+   "traversability": "traversable"
+  },
+  {
+   "name": "ramp_01",
+   "class": "ramp",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     17.634,
+     12.8,
+     0.0
+    ],
+    [
+     19.5,
+     15.6,
+     0.5
+    ]
+   ],
+   "collision": "ramp_01_col",
+   "surface": "concrete",
+   "mu": 0.9,
+   "traversability": "traversable",
+   "slope_deg": 15.0
+  },
+  {
+   "name": "stairs_02",
+   "class": "stairs",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     28.4,
+     2.6,
+     0.0
+    ],
+    [
+     30.6,
+     3.5,
+     0.5
+    ]
+   ],
+   "collision": "stairs_02_col",
+   "surface": "concrete",
+   "mu": 0.9,
+   "traversability": "traversable"
+  },
+  {
+   "name": "column_10",
+   "class": "column",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     20.3,
+     4.3,
+     0.5
+    ],
+    [
+     20.7,
+     4.7,
+     3.7
+    ]
+   ],
+   "collision": "column_10_col",
+   "traversability": "non_traversable",
+   "height_m": 3.2,
+   "complete": true,
+   "grid_id": "A1"
+  },
+  {
+   "name": "column_11",
+   "class": "column",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     26.3,
+     4.3,
+     0.5
+    ],
+    [
+     26.7,
+     4.7,
+     3.7
+    ]
+   ],
+   "collision": "column_11_col",
+   "traversability": "non_traversable",
+   "height_m": 3.2,
+   "complete": true,
+   "grid_id": "B1"
+  },
+  {
+   "name": "column_12",
+   "class": "column",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     32.3,
+     4.3,
+     0.5
+    ],
+    [
+     32.7,
+     4.7,
+     1.656
+    ]
+   ],
+   "collision": "column_12_col",
+   "traversability": "non_traversable",
+   "height_m": 1.16,
+   "complete": false,
+   "grid_id": "C1"
+  },
+  {
+   "name": "rebar_01",
+   "class": "rebar",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     32.339,
+     4.314,
+     1.456
+    ],
+    [
+     32.65,
+     4.652,
+     2.517
+    ]
+   ],
+   "collision": "rebar_01_col",
+   "traversability": "non_traversable",
+   "hazard": "protruding_steel"
+  },
+  {
+   "name": "column_13",
+   "class": "column",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     20.3,
+     10.3,
+     0.5
+    ],
+    [
+     20.7,
+     10.7,
+     3.7
+    ]
+   ],
+   "collision": "column_13_col",
+   "traversability": "non_traversable",
+   "height_m": 3.2,
+   "complete": true,
+   "grid_id": "A2"
+  },
+  {
+   "name": "column_14",
+   "class": "column",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     26.3,
+     10.3,
+     0.5
+    ],
+    [
+     26.7,
+     10.7,
+     3.7
+    ]
+   ],
+   "collision": "column_14_col",
+   "traversability": "non_traversable",
+   "height_m": 3.2,
+   "complete": true,
+   "grid_id": "B2"
+  },
+  {
+   "name": "column_15",
+   "class": "column",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     32.3,
+     10.3,
+     0.5
+    ],
+    [
+     32.7,
+     10.7,
+     2.21
+    ]
+   ],
+   "collision": "column_15_col",
+   "traversability": "non_traversable",
+   "height_m": 1.71,
+   "complete": false,
+   "grid_id": "C2"
+  },
+  {
+   "name": "rebar_02",
+   "class": "rebar",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     32.327,
+     10.348,
+     2.009
+    ],
+    [
+     32.65,
+     10.652,
+     3.203
+    ]
+   ],
+   "collision": "rebar_02_col",
+   "traversability": "non_traversable",
+   "hazard": "protruding_steel"
+  },
+  {
+   "name": "formwork_01",
+   "class": "formwork",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     31.367,
+     10.25,
+     0.488
+    ],
+    [
+     33.633,
+     11.638,
+     3.51
+    ]
+   ],
+   "collision": "formwork_01_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "column_16",
+   "class": "column",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     20.3,
+     16.3,
+     0.5
+    ],
+    [
+     20.7,
+     16.7,
+     3.7
+    ]
+   ],
+   "collision": "column_16_col",
+   "traversability": "non_traversable",
+   "height_m": 3.2,
+   "complete": true,
+   "grid_id": "A3"
+  },
+  {
+   "name": "column_17",
+   "class": "column",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     26.3,
+     16.3,
+     0.5
+    ],
+    [
+     26.7,
+     16.7,
+     3.7
+    ]
+   ],
+   "collision": "column_17_col",
+   "traversability": "non_traversable",
+   "height_m": 3.2,
+   "complete": true,
+   "grid_id": "B3"
+  },
+  {
+   "name": "column_18",
+   "class": "column",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     32.3,
+     16.3,
+     0.5
+    ],
+    [
+     32.7,
+     16.7,
+     3.7
+    ]
+   ],
+   "collision": "column_18_col",
+   "traversability": "non_traversable",
+   "height_m": 3.2,
+   "complete": true,
+   "grid_id": "C3"
+  },
+  {
+   "name": "column_19",
+   "class": "column",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     20.3,
+     22.3,
+     0.5
+    ],
+    [
+     20.7,
+     22.7,
+     1.639
+    ]
+   ],
+   "collision": "column_19_col",
+   "traversability": "non_traversable",
+   "height_m": 1.14,
+   "complete": false,
+   "grid_id": "A4"
+  },
+  {
+   "name": "rebar_03",
+   "class": "rebar",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     20.324,
+     22.324,
+     1.439
+    ],
+    [
+     20.65,
+     22.656,
+     2.584
+    ]
+   ],
+   "collision": "rebar_03_col",
+   "traversability": "non_traversable",
+   "hazard": "protruding_steel"
+  },
+  {
+   "name": "formwork_02",
+   "class": "formwork",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     19.368,
+     22.25,
+     0.485
+    ],
+    [
+     21.632,
+     23.637,
+     2.939
+    ]
+   ],
+   "collision": "formwork_02_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "column_20",
+   "class": "column",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     26.3,
+     22.3,
+     0.5
+    ],
+    [
+     26.7,
+     22.7,
+     1.944
+    ]
+   ],
+   "collision": "column_20_col",
+   "traversability": "non_traversable",
+   "height_m": 1.44,
+   "complete": false,
+   "grid_id": "B4"
+  },
+  {
+   "name": "rebar_04",
+   "class": "rebar",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     26.329,
+     22.348,
+     1.744
+    ],
+    [
+     26.689,
+     22.658,
+     2.854
+    ]
+   ],
+   "collision": "rebar_04_col",
+   "traversability": "non_traversable",
+   "hazard": "protruding_steel"
+  },
+  {
+   "name": "column_21",
+   "class": "column",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     32.3,
+     22.3,
+     0.5
+    ],
+    [
+     32.7,
+     22.7,
+     3.7
+    ]
+   ],
+   "collision": "column_21_col",
+   "traversability": "non_traversable",
+   "height_m": 3.2,
+   "complete": true,
+   "grid_id": "C4"
+  },
+  {
+   "name": "wall_09",
+   "class": "wall",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     20.7,
+     22.4,
+     0.5
+    ],
+    [
+     26.3,
+     22.6,
+     1.7
+    ]
+   ],
+   "collision": "wall_09_col",
+   "traversability": "non_traversable",
+   "height_m": 1.2,
+   "complete": false
+  },
+  {
+   "name": "wall_10",
+   "class": "wall",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     26.7,
+     4.4,
+     0.5
+    ],
+    [
+     32.3,
+     4.6,
+     2.3
+    ]
+   ],
+   "collision": "wall_10_col",
+   "traversability": "non_traversable",
+   "height_m": 1.8,
+   "complete": false
+  },
+  {
+   "name": "wall_11",
+   "class": "wall",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     26.7,
+     22.4,
+     0.5
+    ],
+    [
+     32.3,
+     22.6,
+     1.1
+    ]
+   ],
+   "collision": "wall_11_col",
+   "traversability": "non_traversable",
+   "height_m": 0.6,
+   "complete": false
+  },
+  {
+   "name": "wall_12",
+   "class": "wall",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     20.4,
+     4.7,
+     0.5
+    ],
+    [
+     20.6,
+     10.3,
+     1.9
+    ]
+   ],
+   "collision": "wall_12_col",
+   "traversability": "non_traversable",
+   "height_m": 1.4,
+   "complete": false
+  },
+  {
+   "name": "wall_13",
+   "class": "wall",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     20.4,
+     10.7,
+     0.5
+    ],
+    [
+     20.6,
+     16.3,
+     2.5
+    ]
+   ],
+   "collision": "wall_13_col",
+   "traversability": "non_traversable",
+   "height_m": 2.0,
+   "complete": false
+  },
+  {
+   "name": "wall_14",
+   "class": "wall",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     32.4,
+     10.7,
+     0.5
+    ],
+    [
+     32.6,
+     16.3,
+     1.5
+    ]
+   ],
+   "collision": "wall_14_col",
+   "traversability": "non_traversable",
+   "height_m": 1.0,
+   "complete": false
+  },
+  {
+   "name": "wall_15",
+   "class": "wall",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     20.4,
+     16.7,
+     0.5
+    ],
+    [
+     20.6,
+     22.3,
+     1.3
+    ]
+   ],
+   "collision": "wall_15_col",
+   "traversability": "non_traversable",
+   "height_m": 0.8,
+   "complete": false
+  },
+  {
+   "name": "wall_16",
+   "class": "wall",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     32.4,
+     16.7,
+     0.5
+    ],
+    [
+     32.6,
+     22.3,
+     2.1
+    ]
+   ],
+   "collision": "wall_16_col",
+   "traversability": "non_traversable",
+   "height_m": 1.6,
+   "complete": false
+  },
+  {
+   "name": "scaffold_01",
+   "class": "scaffold",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     20.925,
+     22.975,
+     0.5
+    ],
+    [
+     32.075,
+     24.375,
+     6.024
+    ]
+   ],
+   "collision": "scaffold_01_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "scaffold_02",
+   "class": "scaffold",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     32.825,
+     5.125,
+     0.5
+    ],
+    [
+     34.175,
+     21.275,
+     6.024
+    ]
+   ],
+   "collision": "scaffold_02_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "pallet_01",
+   "class": "pallet",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     21.4,
+     26.1,
+     0.0
+    ],
+    [
+     22.6,
+     27.1,
+     0.94
+    ]
+   ],
+   "collision": "pallet_01_col",
+   "mass_kg": 1100.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "pallet_02",
+   "class": "pallet",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     23.0,
+     26.1,
+     0.0
+    ],
+    [
+     24.2,
+     27.1,
+     0.74
+    ]
+   ],
+   "collision": "pallet_02_col",
+   "mass_kg": 1100.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "pallet_03",
+   "class": "pallet",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     24.6,
+     26.1,
+     0.0
+    ],
+    [
+     25.8,
+     27.1,
+     0.94
+    ]
+   ],
+   "collision": "pallet_03_col",
+   "mass_kg": 1100.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "pallet_04",
+   "class": "pallet",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     22.9,
+     18.5,
+     0.5
+    ],
+    [
+     24.1,
+     19.5,
+     1.24
+    ]
+   ],
+   "collision": "pallet_04_col",
+   "mass_kg": 1100.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "pallet_05",
+   "class": "pallet",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     26.8,
+     26.1,
+     0.0
+    ],
+    [
+     28.0,
+     27.1,
+     0.14
+    ]
+   ],
+   "collision": "pallet_05_col",
+   "mass_kg": 25.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cement_bag_01",
+   "class": "cement_bag",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     26.898,
+     26.13,
+     0.14
+    ],
+    [
+     27.402,
+     26.47,
+     0.26
+    ]
+   ],
+   "collision": "cement_bag_01_col",
+   "mass_kg": 50.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cement_bag_02",
+   "class": "cement_bag",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     27.408,
+     26.146,
+     0.14
+    ],
+    [
+     27.892,
+     26.454,
+     0.26
+    ]
+   ],
+   "collision": "cement_bag_02_col",
+   "mass_kg": 50.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cement_bag_03",
+   "class": "cement_bag",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     26.897,
+     26.428,
+     0.14
+    ],
+    [
+     27.403,
+     26.772,
+     0.26
+    ]
+   ],
+   "collision": "cement_bag_03_col",
+   "mass_kg": 50.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cement_bag_04",
+   "class": "cement_bag",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     27.398,
+     26.43,
+     0.14
+    ],
+    [
+     27.902,
+     26.77,
+     0.26
+    ]
+   ],
+   "collision": "cement_bag_04_col",
+   "mass_kg": 50.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cement_bag_05",
+   "class": "cement_bag",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     26.908,
+     26.747,
+     0.14
+    ],
+    [
+     27.392,
+     27.053,
+     0.26
+    ]
+   ],
+   "collision": "cement_bag_05_col",
+   "mass_kg": 50.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cement_bag_06",
+   "class": "cement_bag",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     27.402,
+     26.736,
+     0.14
+    ],
+    [
+     27.898,
+     27.064,
+     0.26
+    ]
+   ],
+   "collision": "cement_bag_06_col",
+   "mass_kg": 50.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cement_bag_07",
+   "class": "cement_bag",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     26.998,
+     26.327,
+     0.32
+    ],
+    [
+     27.402,
+     26.864,
+     0.44
+    ]
+   ],
+   "collision": "cement_bag_07_col",
+   "mass_kg": 50.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cement_bag_08",
+   "class": "cement_bag",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     27.311,
+     26.193,
+     0.32
+    ],
+    [
+     27.689,
+     26.717,
+     0.44
+    ]
+   ],
+   "collision": "cement_bag_08_col",
+   "mass_kg": 50.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cement_bag_09",
+   "class": "cement_bag",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     27.578,
+     26.313,
+     0.32
+    ],
+    [
+     28.022,
+     26.866,
+     0.44
+    ]
+   ],
+   "collision": "cement_bag_09_col",
+   "mass_kg": 50.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "block_01",
+   "class": "block",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     21.188,
+     6.222,
+     0.5
+    ],
+    [
+     21.561,
+     6.668,
+     0.7
+    ]
+   ],
+   "collision": "block_01_col",
+   "mass_kg": 17.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "block_02",
+   "class": "block",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     21.06,
+     7.839,
+     0.5
+    ],
+    [
+     21.46,
+     8.279,
+     0.7
+    ]
+   ],
+   "collision": "block_02_col",
+   "mass_kg": 17.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "block_03",
+   "class": "block",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     23.168,
+     7.667,
+     0.5
+    ],
+    [
+     23.455,
+     8.102,
+     0.7
+    ]
+   ],
+   "collision": "block_03_col",
+   "mass_kg": 17.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "block_04",
+   "class": "block",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     23.679,
+     8.382,
+     0.5
+    ],
+    [
+     24.054,
+     8.828,
+     0.7
+    ]
+   ],
+   "collision": "block_04_col",
+   "mass_kg": 17.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "block_05",
+   "class": "block",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     24.614,
+     6.525,
+     0.5
+    ],
+    [
+     24.911,
+     6.963,
+     0.7
+    ]
+   ],
+   "collision": "block_05_col",
+   "mass_kg": 17.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "timber_01",
+   "class": "timber",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     27.5,
+     26.85,
+     0.0
+    ],
+    [
+     30.5,
+     27.55,
+     0.1
+    ]
+   ],
+   "collision": "timber_01_col",
+   "mass_kg": 60.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cutting_station_01",
+   "class": "cutting_station",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     29.6,
+     7.054,
+     0.5
+    ],
+    [
+     30.9,
+     8.547,
+     1.66
+    ]
+   ],
+   "collision": "cutting_station_01_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "debris_01",
+   "class": "debris",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     27.1,
+     25.663,
+     -0.05
+    ],
+    [
+     31.9,
+     28.7,
+     1.106
+    ]
+   ],
+   "collision": "debris_01_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "puddle_01",
+   "class": "puddle",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     17.0,
+     7.1,
+     0.0
+    ],
+    [
+     19.8,
+     8.9,
+     0.012
+    ]
+   ],
+   "collision": "puddle_01_col",
+   "surface": "water",
+   "mu": 0.35,
+   "traversability": "difficult"
+  },
+  {
+   "name": "puddle_02",
+   "class": "puddle",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     33.6,
+     25.5,
+     0.0
+    ],
+    [
+     35.6,
+     26.9,
+     0.012
+    ]
+   ],
+   "collision": "puddle_02_col",
+   "surface": "water",
+   "mu": 0.35,
+   "traversability": "difficult"
+  },
+  {
+   "name": "mud_01",
+   "class": "mud",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     34.923,
+     21.3,
+     -0.006
+    ],
+    [
+     40.641,
+     25.7,
+     0.014
+    ]
+   ],
+   "collision": "mud_01_col",
+   "surface": "mud",
+   "mu": 0.3,
+   "traversability": "difficult"
+  },
+  {
+   "name": "mud_02",
+   "class": "mud",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     34.385,
+     9.5,
+     -0.006
+    ],
+    [
+     36.159,
+     15.5,
+     0.014
+    ]
+   ],
+   "collision": "mud_02_col",
+   "surface": "mud",
+   "mu": 0.3,
+   "traversability": "difficult"
+  },
+  {
+   "name": "excavator_01",
+   "class": "excavator",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     36.45,
+     17.395,
+     0.0
+    ],
+    [
+     39.15,
+     24.65,
+     3.737
+    ]
+   ],
+   "collision": "excavator_01_col",
+   "mass_kg": 21000.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "worker_01",
+   "class": "worker",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     29.064,
+     6.536,
+     0.5
+    ],
+    [
+     29.736,
+     7.264,
+     2.281
+    ]
+   ],
+   "collision": "worker_01_col",
+   "traversability": "non_traversable",
+   "height_m": 1.78
+  },
+  {
+   "name": "worker_02",
+   "class": "worker",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     22.637,
+     25.016,
+     0.0
+    ],
+    [
+     23.363,
+     25.584,
+     1.781
+    ]
+   ],
+   "collision": "worker_02_col",
+   "traversability": "non_traversable",
+   "height_m": 1.78
+  },
+  {
+   "name": "worker_03",
+   "class": "worker",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": true,
+   "bbox": [
+    [
+     35.409,
+     17.035,
+     0.0
+    ],
+    [
+     35.991,
+     17.765,
+     1.781
+    ]
+   ],
+   "collision": "worker_03_col",
+   "traversability": "non_traversable",
+   "height_m": 1.78
+  },
+  {
+   "name": "cone_01",
+   "class": "cone",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     35.91,
+     5.41,
+     0.0
+    ],
+    [
+     36.29,
+     5.79,
+     0.71
+    ]
+   ],
+   "collision": "cone_01_col",
+   "mass_kg": 3.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cone_02",
+   "class": "cone",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     35.91,
+     16.21,
+     0.0
+    ],
+    [
+     36.29,
+     16.59,
+     0.71
+    ]
+   ],
+   "collision": "cone_02_col",
+   "mass_kg": 3.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cone_03",
+   "class": "cone",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     37.71,
+     5.41,
+     0.0
+    ],
+    [
+     38.09,
+     5.79,
+     0.71
+    ]
+   ],
+   "collision": "cone_03_col",
+   "mass_kg": 3.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cone_04",
+   "class": "cone",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     37.71,
+     16.21,
+     0.0
+    ],
+    [
+     38.09,
+     16.59,
+     0.71
+    ]
+   ],
+   "collision": "cone_04_col",
+   "mass_kg": 3.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cone_05",
+   "class": "cone",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     19.41,
+     7.21,
+     0.0
+    ],
+    [
+     19.79,
+     7.59,
+     0.71
+    ]
+   ],
+   "collision": "cone_05_col",
+   "mass_kg": 3.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cone_06",
+   "class": "cone",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     17.11,
+     8.71,
+     0.0
+    ],
+    [
+     17.49,
+     9.09,
+     0.71
+    ]
+   ],
+   "collision": "cone_06_col",
+   "mass_kg": 3.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cone_07",
+   "class": "cone",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     35.61,
+     25.01,
+     0.0
+    ],
+    [
+     35.99,
+     25.39,
+     0.71
+    ]
+   ],
+   "collision": "cone_07_col",
+   "mass_kg": 3.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "cone_08",
+   "class": "cone",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     35.61,
+     27.01,
+     0.0
+    ],
+    [
+     35.99,
+     27.39,
+     0.71
+    ]
+   ],
+   "collision": "cone_08_col",
+   "mass_kg": 3.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "barrier_01",
+   "class": "barrier",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     35.9,
+     6.8,
+     0.0
+    ],
+    [
+     36.3,
+     8.8,
+     0.94
+    ]
+   ],
+   "collision": "barrier_01_col",
+   "mass_kg": 45.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "barrier_02",
+   "class": "barrier",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     35.9,
+     13.0,
+     0.0
+    ],
+    [
+     36.3,
+     15.0,
+     0.94
+    ]
+   ],
+   "collision": "barrier_02_col",
+   "mass_kg": 45.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "barrier_03",
+   "class": "barrier",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     37.7,
+     6.8,
+     0.0
+    ],
+    [
+     38.1,
+     8.8,
+     0.94
+    ]
+   ],
+   "collision": "barrier_03_col",
+   "mass_kg": 45.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "barrier_04",
+   "class": "barrier",
+   "zone": "in_progress",
+   "collection": "zone_in_progress",
+   "static": false,
+   "bbox": [
+    [
+     37.7,
+     13.0,
+     0.0
+    ],
+    [
+     38.1,
+     15.0,
+     0.94
+    ]
+   ],
+   "collision": "barrier_04_col",
+   "mass_kg": 45.0,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "ground_grass_01",
+   "class": "ground_grass",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -400.0,
+     -400.0,
+     -0.8
+    ],
+    [
+     400.0,
+     400.0,
+     0.0
+    ]
+   ],
+   "collision": "ground_grass_01_col",
+   "surface": "grass",
+   "mu": 0.7,
+   "traversability": "traversable"
+  },
+  {
+   "name": "ref_boundary_01",
+   "class": "ref_boundary",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -22.04,
+     5.96,
+     0.0
+    ],
+    [
+     -5.96,
+     24.04,
+     1.0
+    ]
+   ],
+   "collision": null,
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "air_station_01",
+   "class": "air_station",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -14.6,
+     20.9,
+     0.0
+    ],
+    [
+     -13.4,
+     22.1,
+     3.32
+    ]
+   ],
+   "collision": "air_station_01_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "tree_01",
+   "class": "tree",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -35.092,
+     30.793,
+     0.0
+    ],
+    [
+     -32.69,
+     33.319,
+     4.362
+    ]
+   ],
+   "collision": "tree_01_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "tree_02",
+   "class": "tree",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -35.138,
+     -1.503,
+     0.0
+    ],
+    [
+     -32.45,
+     1.323,
+     4.879
+    ]
+   ],
+   "collision": "tree_02_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "tree_03",
+   "class": "tree",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -31.136,
+     13.8,
+     0.0
+    ],
+    [
+     -27.973,
+     17.126,
+     5.742
+    ]
+   ],
+   "collision": "tree_03_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "tree_04",
+   "class": "tree",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -31.283,
+     38.19,
+     0.0
+    ],
+    [
+     -28.318,
+     41.308,
+     5.383
+    ]
+   ],
+   "collision": "tree_04_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "tree_05",
+   "class": "tree",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -34.289,
+     13.714,
+     0.0
+    ],
+    [
+     -31.209,
+     16.952,
+     5.592
+    ]
+   ],
+   "collision": "tree_05_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "tree_06",
+   "class": "tree",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -32.703,
+     10.503,
+     0.0
+    ],
+    [
+     -29.588,
+     13.779,
+     5.656
+    ]
+   ],
+   "collision": "tree_06_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "tree_07",
+   "class": "tree",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -37.135,
+     39.707,
+     0.0
+    ],
+    [
+     -33.743,
+     43.273,
+     6.159
+    ]
+   ],
+   "collision": "tree_07_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "tree_08",
+   "class": "tree",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -28.799,
+     40.133,
+     0.0
+    ],
+    [
+     -26.14,
+     42.929,
+     4.827
+    ]
+   ],
+   "collision": "tree_08_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "tree_09",
+   "class": "tree",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -35.623,
+     39.689,
+     0.0
+    ],
+    [
+     -31.996,
+     43.503,
+     6.585
+    ]
+   ],
+   "collision": "tree_09_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "tree_10",
+   "class": "tree",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -43.739,
+     -9.261,
+     0.0
+    ],
+    [
+     -40.776,
+     -6.145,
+     5.38
+    ]
+   ],
+   "collision": "tree_10_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "tree_11",
+   "class": "tree",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -44.723,
+     -1.796,
+     0.0
+    ],
+    [
+     -42.375,
+     0.672,
+     4.262
+    ]
+   ],
+   "collision": "tree_11_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "tree_12",
+   "class": "tree",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -33.472,
+     30.079,
+     0.0
+    ],
+    [
+     -29.749,
+     33.993,
+     6.758
+    ]
+   ],
+   "collision": "tree_12_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "tree_13",
+   "class": "tree",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -43.575,
+     26.218,
+     0.0
+    ],
+    [
+     -40.247,
+     29.716,
+     6.041
+    ]
+   ],
+   "collision": "tree_13_col",
+   "traversability": "non_traversable"
+  },
+  {
+   "name": "tree_14",
+   "class": "tree",
+   "zone": "reference",
+   "collection": "zone_reference",
+   "static": true,
+   "bbox": [
+    [
+     -44.06,
+     35.951,
+     0.0
+    ],
+    [
+     -40.22,
+     39.989,
+     6.972
+    ]
+   ],
+   "collision": "tree_14_col",
+   "traversability": "non_traversable"
+  }
+ ],
+ "route_display": {
+  "order": [
+   "wp_01",
+   "wp_02",
+   "wp_03",
+   "wp_04",
+   "wp_05",
+   "wp_06",
+   "wp_07",
+   "wp_08",
+   "wp_09",
+   "wp_10",
+   "wp_11",
+   "via",
+   "wp_01",
+   "wp_12",
+   "wp_01"
+  ],
+  "via": [
+   [
+    33.0,
+    25.3,
+    0.0
+   ],
+   [
+    18.8,
+    25.3,
+    0.0
+   ],
+   [
+    18.6,
+    16.4,
+    0.0
+   ]
+  ],
+  "note": "Drawing order of the patrol loop: wp_01..wp_11, then via points (open ground north of the slab and between the barriers and the ramp) back to the gate wp_01, out to wp_12 (reference) and back to wp_01."
+ }
+}

@@ -1,11 +1,44 @@
+# ---- python / outputs -------------------------------------------------------
 venv/
-out/
 __pycache__/
 *.pyc
+out/
+out_*/
+results/
+
+# ---- IIT Bombay robot data and anything derived from it: NEVER commit --------
 data/
-*.bag
+raw/
+calibration/
+info/
+logs/
 *.mcap
+*.bag
+*.db3
+metadata.yaml
 *.ply
 *.pcd
 *.npz
+*.npy
 *.pgm
+site_memory/
+nav2_maps/
+floors/
+*camera*
+*snapshot*
+# videos of the real floors; only the construction-site (own simulation) video is allowed
+*.mp4
+!docs/media/site_exploration.mp4
+
+# ---- simulation: big or regenerable files -------------------------------------
+*.blend
+*.blend1
+*.glb
+*.obj
+*.mtl
+*.stl
+sim/exports/
+sim/assets/
+sim/renders/
+sim/ros/meshes/
+!s3_camera.py

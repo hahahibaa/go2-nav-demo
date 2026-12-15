@@ -188,6 +188,9 @@ for name, want in (("lower", 0), ("upper", 2)):
     occ2 = block_any(occ[r0:r1, c0:c1], 2)
     free2 = (block_sum(free[r0:r1, c0:c1], 2) >= 2) & ~occ2
     free2 = pl.keep_component(free2, (int((xy0[0, 1] - org[1]) / 0.1), int((xy0[0, 0] - org[0]) / 0.1)))
+    area_plan = free2.sum() * 0.01
+    summary[name]["area_plan"] = float(area_plan)
+    print(f"[{name}] free area on the 0.10 m planning grid: {area_plan:.0f} m2")
     np.savez_compressed(OUT / f"floor_{name}_plan.npz", free=free2, occ=occ2, res=0.1, origin=np.array(org),
                         base_xy=np.array(base_xy), stairs_a=np.array(marks[name][0][1]), stairs_b=np.array(marks[name][1][1]),
                         human_xy=xy0, human_z=zf, human_idx=ids)
@@ -205,8 +208,9 @@ for name, want in (("lower", 0), ("upper", 2)):
         ax.plot(*xy, mk, color=col, ms=18, mec="k", label=lab_)
     ax.set_aspect("equal"); ax.set_xlabel("x [m] (building-aligned)"); ax.set_ylabel("y [m]")
     ax.legend(loc="best", fontsize=14, framealpha=0.95)
-    ax.text(0.01, 0.01, f"free area {area:.0f} m$^2$   resolution {RES} m", transform=ax.transAxes, fontsize=14,
-            bbox=dict(fc="white", ec="gray"))
+    ax.text(0.01, 0.01, f"free floor {area_plan:.0f} m$^2$ (0.10 m planning grid, the number used everywhere)\n"
+            f"map file resolution {RES} m ({area:.0f} m$^2$ counted on the 0.05 m grid, before planning-grid clean-up)",
+            transform=ax.transAxes, fontsize=13, bbox=dict(fc="white", ec="gray"))
     viz.save(fig, FIG / f"floorplan_{name}.png")
     plt.imsave(FLOORS / f"floor_{name}.png", np.flipud(rgb))
 

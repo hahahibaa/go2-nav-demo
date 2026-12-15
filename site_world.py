@@ -7,10 +7,14 @@ import json
 import numpy as np
 from planlib import Grid
 
-META = "/mnt/c/Users/HIBA KHAN/go2_construction_sim/site_metadata_stage{}.json"
+import os
+META = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sim", "site_metadata_stage{}.json")
 RES = 0.1
 EXTENT = (40.0, 30.0)
 GATE_BASE = (1.6, 15.0)
+# doorways in the in-progress block walls (axis of the wall line, its coordinate, wall span, doorway span);
+# from generate_site.py DOORS: ramp side on x=20.5 (y 12.8-15.6) and south steps on y=4.5 (x 28.4-30.6)
+DOORWAYS = [("y", 20.5, 10.5, 16.5, 12.8, 15.6), ("x", 4.5, 26.5, 32.5, 28.4, 30.6)]
 
 
 def _cells(grid, bb, pad=0.0):
@@ -52,6 +56,17 @@ def build_site(stage=2, res=RES):
         hit = (zlo < g + 0.60) & (zhi > g + 0.05)
         if o["class"] == "trench":               # a hole, not a bump
             hit[:] = True
+        if o["class"] == "wall":                 # in-progress block walls keep their doorways (generate_site.py DOORS)
+            (wx0, wy0, _), (wx1, wy1, _) = o["bbox"]
+            for (axis, c, a0, a1, d0, d1) in DOORWAYS:
+                on_line = (abs((wx0 + wx1) / 2 - c) < 0.15 and wy0 <= a1 and wy1 >= a0) if axis == "y" else \
+                          (abs((wy0 + wy1) / 2 - c) < 0.15 and wx0 <= a1 and wx1 >= a0)
+                if on_line:                       # door spans d0..d1 along the wall, from slab level to +2.2 m
+                    if axis == "y":
+                        rr0, rr1, cc0, cc1 = _cells(grid, ((wx0, d0, 0), (wx1, d1, 0)))
+                    else:
+                        rr0, rr1, cc0, cc1 = _cells(grid, ((d0, wy0, 0), (d1, wy1, 0)))
+                    hit[max(rr0 - r0, 0):max(rr1 - r0, 0), max(cc0 - c0, 0):max(cc1 - c0, 0)] = False
         occ[r0:r1, c0:c1] |= hit
 
     # 3. raised slab edges are walls, except where a ramp / steps reach them

@@ -18,7 +18,7 @@ from common import OUT, FIG
 
 ENDURANCE_H, RESERVE = 2.0, 0.30
 POIS = [("Cutting station", "cutting_station_01"), ("Debris pile", "debris_01"),
-        ("Trench by steel plate", "steel_plate_01"), ("Generator", "generator_01"), ("Column C2", "column_02")]
+        ("Trench by steel plate", "steel_plate_01"), ("Generator", "generator_01"), ("Column C2", "column_15")]   # in-progress grid column C2 (the completed building has column_01..09)
 
 K, res, origin, meta, _, _ = ex.load_memory(OUT / "site_memory" / "construction_site")
 grid = pl.Grid(res, origin, K.shape)
@@ -26,6 +26,7 @@ free, occ = K == ex.FREE, K == ex.OCC
 nav = pl.keep_component(pl.navigable(free, occ, res), grid.w2g(*sw.GATE_BASE))
 G = pl.NavGraph(nav, res)
 objs = {o["name"]: o for o in json.load(open(sw.META.format(2)))["objects"]}
+assert objs["column_15"].get("grid_id") == "C2", "POI 'Column C2' must be the in-progress grid column C2"
 
 # a POI is "visited" at the reachable cell closest to the object (the object itself is solid)
 targets = []
@@ -124,16 +125,19 @@ for k, i in enumerate(best, 1):
     x, y = grid.g2w(*targets[i - 1][1])
     ax.plot(x, y, "o", color="crimson", ms=22, mec="k", zorder=8)
     ax.text(x, y, str(k), ha="center", va="center", color="w", fontsize=14, fontweight="bold", zorder=9)
-    left = x > 27
-    ax.text(x - 0.8 if left else x + 0.8, y + 0.8, targets[i - 1][0], fontsize=13, fontweight="bold", color="darkred",
-            ha="right" if left else "left", bbox=dict(fc="white", alpha=0.8, ec="none", pad=1), zorder=9)
+    # label offsets chosen by hand so neighbouring labels (Column C2 / Trench) do not collide
+    dx, dy, ha = {"Column C2": (-1.0, -1.7, "right"), "Trench by steel plate": (-1.0, 1.4, "right"),
+                  "Debris pile": (0.0, -2.0, "center"), "Cutting station": (-1.0, -1.7, "right"),
+                  "Generator": (1.0, -1.7, "left")}[targets[i - 1][0]]
+    ax.text(x + dx, y + dy, targets[i - 1][0], fontsize=13, fontweight="bold", color="darkred",
+            ha=ha, bbox=dict(fc="white", alpha=0.85, ec="none", pad=1), zorder=9)
 ax.plot(*sw.GATE_BASE, "*", color="gold", ms=28, mec="k", zorder=10)
 ax.text(sw.GATE_BASE[0] + 0.8, sw.GATE_BASE[1] - 1.5, "base (gate)", fontsize=13, fontweight="bold")
 lines = ["Visit order (return to base)", ""]
 lines += [f"{k}. {names[i]}" for k, i in enumerate(best, 1)]
-lines += ["", f"{'leg':<34s}{'m':>6s}{'cum min':>9s}{'batt %':>8s}"]
+lines += ["", f"{'leg':<44s}{'m':>5s}{'min':>7s}{'batt%':>7s}"]
 for r in rows:
-    lines.append(f"{r[0][:14]:<14s}->{r[1][:16]:<17s}{r[2]:6.1f}{r[4]:9.1f}{r[5]:8.1f}")
+    lines.append(f"{r[0][:21]:<21s}->{r[1][:21]:<21s}{r[2]:5.1f}{r[4]:7.1f}{r[5]:7.1f}")
 lines += ["", f"tour {L_route:.0f} m = {L_route / pl.SPEED / 60:.1f} min  ({100 * L_route / full_budget_m:.1f}% of a charge)",
           f"given order would be {L_given:.0f} m  (+{100 * (L_given / L_best - 1):.0f}%, grid distances)",
           f"budget: 2 h, 30% reserve -> {usable_m:.0f} m usable", "",

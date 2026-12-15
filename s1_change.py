@@ -151,7 +151,7 @@ def main():
     a3.axis("off")
     a3.legend(handles=[Patch(fc=(0.85, 0.1, 0.1), label=f"NEW obstacles {a_new:.1f} m$^2$ (walls built)"),
                        Patch(fc=(0.1, 0.35, 0.9), label=f"REMOVED {a_gone:.1f} m$^2$"),
-                       Patch(fc=(1.0, 0.85, 0.5), label=f"free on day 1, now enclosed/unseen {a_lost:.0f} m$^2$"),
+                       Patch(fc=(1.0, 0.85, 0.5), label=f"free on day 1, now blocked (scaffolding) or unseen {a_lost:.0f} m$^2$"),
                        Patch(fc=(0.45, 0.45, 0.45), label="unchanged obstacle")],
               loc="lower left", bbox_to_anchor=(0.0, -0.19), fontsize=13, title="Changes panel legend", title_fontsize=13)
     a3.text(0, 1.0,
@@ -160,7 +160,7 @@ def main():
             f"(aligning the un-offset run: {est0[0]:+.2f}, {est0[1]:+.2f} m, {est0[2]:+.2f} deg)\n\n"
             f"Detected changed area : {a_new + a_gone:.1f} m$^2$\n  new obstacles       {a_new:.1f} m$^2$\n  removed obstacles   {a_gone:.1f} m$^2$\n"
             f"Observable true change: {tn + tg:.1f} m$^2$ ({100 * rec_new:.0f}% of new\n  obstacle cells found, {100 * hit_new:.0f}% precision)\n"
-            f"Interior now enclosed  : {a_lost:.0f} m$^2$ (cannot be checked)\n"
+            f"Day-1 free, now blocked : {a_lost:.0f} m$^2$ (scaffold band)\n"
             f"Not visible from outside: {unobs:.0f} m$^2$ of change",
             fontsize=12.5, family="monospace", va="top")
     viz.save(fig, FIG / "change_detection.png")

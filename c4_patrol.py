@@ -97,7 +97,7 @@ for name in ("lower", "upper"):
 
     # ---- figure: the robot's own patrol ---------------------------------------------------------------
     fig, ax = viz.new_fig(f"Own patrol plan - {name} floor: viewpoints in visiting order (view coverage + TSP)")
-    fig.subplots_adjust(left=0.05, right=0.80, top=0.92, bottom=0.07)
+    fig.subplots_adjust(left=0.065, right=0.98, top=0.92, bottom=0.30)
     draw_plan(ax, grid, free, occ, seen, lim(grid, free), insp)
     ax.plot(*pxy.T, "-", color="tab:blue", lw=2.2, zorder=5, label="patrol path (A* + smoothing)")
     numbered(ax, grid, plan["viewpoints"])
@@ -110,10 +110,10 @@ for name in ("lower", "upper"):
     h, l = ax.get_legend_handles_labels()
     h += [Patch(fc=(0.72, 0.93, 0.72), label="seen"), Patch(fc=(1.0, 0.72, 0.68), label="not seen"),
           Patch(fc=(0.96, 0.86, 0.62), label="not inspectable (slivers)"), Patch(fc="k", label="obstacle")]
-    ax.legend(handles=h, loc="upper left", bbox_to_anchor=(1.01, 1), fontsize=13)
-    fig.text(0.805, 0.15, f"free area   {area:.0f} m$^2$\nviewpoints  {res['vp']}\npath        {plen:.0f} m\n"
-             f"time @0.6m/s {res['patrol_min']:.1f} min\nseen        {100 * cov:.1f}% of inspectable\n"
-             f"            ({100 * cov_all:.1f}% of all free)\n(sensor 360°, 6 m, raycast)",
+    ax.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, -0.13), fontsize=13, ncol=5)
+    fig.text(0.065, 0.10, f"free floor {area:.0f} m$^2$ (0.10 m planning grid)   viewpoints {res['vp']}   "
+             f"path {plen:.0f} m = {res['patrol_min']:.1f} min at 0.6 m/s\n"
+             f"seen {100 * cov:.1f}% of inspectable area ({100 * cov_all:.1f}% of all free floor); sensor 360 deg, 6 m, ray-cast",
              fontsize=14, family="monospace", bbox=dict(fc="white", ec="gray"))
     viz.save(fig, FIG / f"patrol_{name}.png")
 
